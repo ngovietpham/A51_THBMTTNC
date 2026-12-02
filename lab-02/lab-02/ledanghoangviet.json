@@ -1,0 +1,448 @@
+{
+  "info": {
+    "_postman_id": "81e9cbb3-6c8a-4093-81fb-791058d70615",
+    "name": "BMTH Python - Lab 02",
+    "description": "Bài thực hành mật mã cổ điển. Flask API local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45887703",
+    "_collection_link": "https://go.postman.co/collection/45887703-81e9cbb3-6c8a-4093-81fb-791058d70615?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CAESAR",
+      "item": [
+        {
+          "name": "encrypt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plain_text\": \"HELLO WORLD\",\n  \"key\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/caesar/encrypt",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "caesar",
+                "encrypt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "decrypt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.text().length > 0) {",
+                  "  pm.test('Response body is valid JSON', () => pm.response.to.be.json);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cipher_text\": \"KHOOR ZRUOG\",\n  \"key\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/caesar/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "caesar",
+                "decrypt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "VIGENERE",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plain_text\": \"ATTACK AT DAWN\",\n  \"key\": \"LEMON\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/vigenere/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vigenere",
+                "encrypt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cipher_text\": \"LXFOPV EF RNHR\",\n  \"key\": \"LEMON\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/vigenere/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vigenere",
+                "decrypt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RAIL FENCE",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plain_text\": \"HELLO WORLD\",\n  \"key\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/railfence/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "railfence",
+                "encrypt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cipher_text\": \"HOREL OLLWD\",\n  \"key\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/railfence/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "railfence",
+                "decrypt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PLAY FAIR",
+      "item": [
+        {
+          "name": "creatematrix",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"MONARCHY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playfair/creatematrix",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playfair",
+                "creatematrix"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plain_text\": \"HELLO WORLD\",\n  \"key\": \"MONARCHY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playfair/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playfair",
+                "encrypt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cipher_text\": \"CFSUPMVNMTBZ\",\n  \"key\": \"MONARCHY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playfair/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playfair",
+                "decrypt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TRANSPOSITION",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plain_text\": \"HELLO WORLD\",\n  \"key\": \"ZEBRAS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/transposition/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transposition",
+                "encrypt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cipher_text\": \"ODLREOLL HW\",\n  \"key\": \"ZEBRAS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/transposition/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transposition",
+                "decrypt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "pm.test('Status code is 200', function () {\r",
+          "    pm.response.to.have.status(200);\r",
+          "});\r",
+          "\r",
+          "if (pm.response.text().length > 0) {\r",
+          "    pm.test('Response body is valid JSON', function () {\r",
+          "        pm.response.to.be.json;\r",
+          "    });\r",
+          "}"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000/api"
+    }
+  ]
+}
