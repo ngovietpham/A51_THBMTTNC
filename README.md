@@ -44,3 +44,12 @@ Thay tên file để chạy bài khác trong `ex02` hoặc `ex03`. Với ex04, c
 
 ## Git
 File `.gitignore` ở thư mục gốc bỏ qua các file Python đã biên dịch (`*.pyc`) và thư mục cache (`__pycache__/`).
+
+
+
+
+
+BÀI 2
+<img width="1915" height="1031" alt="image" src="https://github.com/user-attachments/assets/06b29c42-b169-4f47-86c1-34f325707982" />
+
+<img width="1919" height="1023" alt="image" src="https://github.com/user-attachments/assets/24024844-420d-405a-b622-a3fa0c6ab302" />
