@@ -1,0 +1,73 @@
+from PyQt5 import QtCore, QtGui, QtWidgets
+
+
+class Ui_MainWindow(object):
+    def setupUi(self, MainWindow):
+        MainWindow.setObjectName("MainWindow")
+        MainWindow.resize(550, 350)
+        self.centralwidget = QtWidgets.QWidget(MainWindow)
+        self.centralwidget.setObjectName("centralwidget")
+        self.gridLayout = QtWidgets.QGridLayout(self.centralwidget)
+        self.gridLayout.setObjectName("gridLayout")
+        self.title = QtWidgets.QLabel(self.centralwidget)
+        font = QtGui.QFont()
+        font.setPointSize(16)
+        font.setBold(True)
+        self.title.setFont(font)
+        self.title.setAlignment(QtCore.Qt.AlignCenter)
+        self.title.setObjectName("title")
+        self.gridLayout.addWidget(self.title, 0, 0, 1, 3)
+        self.lbl_plain_text = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_plain_text.setObjectName("lbl_plain_text")
+        self.gridLayout.addWidget(self.lbl_plain_text, 1, 0, 1, 1)
+        self.txt_plain_text = QtWidgets.QPlainTextEdit(self.centralwidget)
+        self.txt_plain_text.setObjectName("txt_plain_text")
+        self.gridLayout.addWidget(self.txt_plain_text, 1, 1, 1, 2)
+        self.lbl_key = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_key.setObjectName("lbl_key")
+        self.gridLayout.addWidget(self.lbl_key, 2, 0, 1, 1)
+        self.txt_key = QtWidgets.QSpinBox(self.centralwidget)
+        self.txt_key.setMinimum(-2147483647)
+        self.txt_key.setMaximum(2147483647)
+        self.txt_key.setProperty("value", 3)
+        self.txt_key.setObjectName("txt_key")
+        self.gridLayout.addWidget(self.txt_key, 2, 1, 1, 2)
+        self.lbl_cipher_text = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_cipher_text.setObjectName("lbl_cipher_text")
+        self.gridLayout.addWidget(self.lbl_cipher_text, 3, 0, 1, 1)
+        self.txt_cipher_text = QtWidgets.QPlainTextEdit(self.centralwidget)
+        self.txt_cipher_text.setObjectName("txt_cipher_text")
+        self.gridLayout.addWidget(self.txt_cipher_text, 3, 1, 1, 2)
+        self.btn_encrypt = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_encrypt.setObjectName("btn_encrypt")
+        self.gridLayout.addWidget(self.btn_encrypt, 4, 1, 1, 1)
+        self.btn_decrypt = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_decrypt.setObjectName("btn_decrypt")
+        self.gridLayout.addWidget(self.btn_decrypt, 4, 2, 1, 1)
+        MainWindow.setCentralWidget(self.centralwidget)
+        self.statusbar = QtWidgets.QStatusBar(MainWindow)
+        self.statusbar.setObjectName("statusbar")
+        MainWindow.setStatusBar(self.statusbar)
+
+        self.retranslateUi(MainWindow)
+        QtCore.QMetaObject.connectSlotsByName(MainWindow)
+
+    def retranslateUi(self, MainWindow):
+        _translate = QtCore.QCoreApplication.translate
+        MainWindow.setWindowTitle(_translate("MainWindow", "CAESAR | Bài thực hành 3"))
+        self.title.setText(_translate("MainWindow", "CAESAR CIPHER"))
+        self.lbl_plain_text.setText(_translate("MainWindow", "Bản rõ"))
+        self.lbl_key.setText(_translate("MainWindow", "Khóa dịch"))
+        self.lbl_cipher_text.setText(_translate("MainWindow", "Bản mã"))
+        self.btn_encrypt.setText(_translate("MainWindow", "Mã hóa"))
+        self.btn_decrypt.setText(_translate("MainWindow", "Giải mã"))
+
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    MainWindow = QtWidgets.QMainWindow()
+    ui = Ui_MainWindow()
+    ui.setupUi(MainWindow)
+    MainWindow.show()
+    sys.exit(app.exec_())

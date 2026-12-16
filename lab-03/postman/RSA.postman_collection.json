@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "RSA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "generate_keys",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/rsa/generate_keys"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "encrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rsa/encrypt",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"HUTECH University\",\n  \"key_type\": \"public\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('ciphertext', pm.response.json().encrypted_message);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "decrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rsa/decrypt",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ciphertext\": \"{{ciphertext}}\",\n  \"key_type\": \"private\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Đúng bản rõ', () => pm.expect(pm.response.json().decrypted_message).to.eql('HUTECH University'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "sign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rsa/sign",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"HUTECH University\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('signature', pm.response.json().signature);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rsa/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"HUTECH University\",\n  \"signature\": \"{{signature}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Chữ ký hợp lệ', () => pm.expect(pm.response.json().is_verified).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

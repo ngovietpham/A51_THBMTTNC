@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+PyQt5>=5.15,<6
+pycryptodome>=3.21,<4
+ecdsa>=0.19,<1
